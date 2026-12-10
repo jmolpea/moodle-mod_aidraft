@@ -34,6 +34,9 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\sections::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\attempts::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\structure::class)]
 /**
  * Tests of reading the uploaded template and recognising its sections.
  *
@@ -41,9 +44,6 @@ require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
  * @covers \mod_aidraft\local\attempts
  * @covers \mod_aidraft\local\structure
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\sections::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\attempts::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\structure::class)]
 final class sections_test extends \advanced_testcase {
     /** @var string[] Titles of the sections of the example template. */
     protected const TITLES = [

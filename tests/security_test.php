@@ -34,6 +34,13 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\attempt_viewed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\report_viewed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\draft_downloaded::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\draft_generated::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\ai\provider\openai_compatible::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\rag\embeddings::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\privacy\provider::class)]
 /**
  * Tests of the audit events and of the refusal to talk to an AI service without TLS.
  *
@@ -45,13 +52,6 @@ require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
  * @covers \mod_aidraft\rag\embeddings
  * @covers \mod_aidraft\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\attempt_viewed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\report_viewed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\draft_downloaded::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\event\draft_generated::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\ai\provider\openai_compatible::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\rag\embeddings::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\privacy\provider::class)]
 final class security_test extends \advanced_testcase {
     /** @var \stdClass Participant. */
     protected \stdClass $student;

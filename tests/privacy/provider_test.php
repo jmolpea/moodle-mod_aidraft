@@ -36,12 +36,12 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\privacy\provider::class)]
 /**
  * Tests of the privacy provider.
  *
  * @covers \mod_aidraft\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\privacy\provider::class)]
 final class provider_test extends \core_privacy\tests\provider_testcase {
     /** @var \stdClass Activity. */
     protected \stdClass $instance;

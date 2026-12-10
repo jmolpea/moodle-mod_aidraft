@@ -29,6 +29,10 @@ use mod_aidraft\local\prompt_guard;
 use mod_aidraft\local\prompts;
 use mod_aidraft\local\pseudonymiser;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\draft_guard::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\prompt_guard::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\prompts::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\pseudonymiser::class)]
 /**
  * Tests of the classes that protect the prompts and check the answers of the AI.
  *
@@ -37,10 +41,6 @@ use mod_aidraft\local\pseudonymiser;
  * @covers \mod_aidraft\local\prompts
  * @covers \mod_aidraft\local\pseudonymiser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\draft_guard::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\prompt_guard::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\prompts::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\pseudonymiser::class)]
 final class guards_test extends \advanced_testcase {
     public function test_identity_is_replaced_and_restored(): void {
         $this->resetAfterTest();

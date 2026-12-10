@@ -36,6 +36,11 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\drafter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\models::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\view::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\diff::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\completion\custom_completion::class)]
 /**
  * Tests of drafting: questions, sections, versions, change requests and acceptance.
  *
@@ -45,11 +50,6 @@ require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
  * @covers \mod_aidraft\local\diff
  * @covers \mod_aidraft\completion\custom_completion
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\drafter::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\models::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\view::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\diff::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\completion\custom_completion::class)]
 final class drafter_test extends \advanced_testcase {
     /** @var \stdClass Course. */
     protected \stdClass $course;

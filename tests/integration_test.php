@@ -34,12 +34,12 @@ global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 require_once($CFG->dirroot . '/mod/aidraft/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\report::class)]
 /**
  * Tests of the report, of who is served the uploaded files and of deleting the activity.
  *
  * @covers \mod_aidraft\local\report
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\local\report::class)]
 final class integration_test extends \advanced_testcase {
     /** @var \stdClass Course. */
     protected \stdClass $course;

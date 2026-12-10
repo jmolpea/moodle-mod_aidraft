@@ -34,14 +34,14 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->libdir . '/pdflib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\export\docx_writer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\export\pdf_writer::class)]
 /**
  * Tests of the Word and PDF files of a draft.
  *
  * @covers \mod_aidraft\export\docx_writer
  * @covers \mod_aidraft\export\pdf_writer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\export\docx_writer::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\export\pdf_writer::class)]
 final class export_test extends \advanced_testcase {
     /**
      * A draft long enough to need several pages.

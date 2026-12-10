@@ -34,6 +34,16 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\helper::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\get_state::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\generate::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\confirm_sections::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\back_to_upload::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\submit_explanations::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\request_change::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\restore_version::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\accept_draft::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\compare_versions::class)]
 /**
  * Tests of the web services of the activity.
  *
@@ -48,16 +58,6 @@ require_once($CFG->dirroot . '/mod/aidraft/tests/fixtures/test_helper.php');
  * @covers \mod_aidraft\external\accept_draft
  * @covers \mod_aidraft\external\compare_versions
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\helper::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\get_state::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\generate::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\confirm_sections::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\back_to_upload::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\submit_explanations::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\request_change::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\restore_version::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\accept_draft::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_aidraft\external\compare_versions::class)]
 final class services_test extends \advanced_testcase {
     /** @var \stdClass Course. */
     protected \stdClass $course;
