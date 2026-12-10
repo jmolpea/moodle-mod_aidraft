@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/start
+
+    First step of a participant: the notice, the template to download and what happens next. The upload form follows it.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "disclaimer": "This is an AI assistant. You are responsible for every fact and decision in the document.",
+        "steps": [
+            {"number": 1, "label": "Upload the template", "current": true, "done": false},
+            {"number": 2, "label": "Review the draft", "current": false, "done": false}
+        ],
+        "hastemplate": true,
+        "templateurl": "#",
+        "templatename": "annex-1.docx",
+        "doctype": "policy letter",
+        "isreupload": false,
+        "error": ""
+    }
+}}
+<div class="mod-aidraft">
+    {{#disclaimer}}
+        <div class="alert alert-info mod-aidraft-disclaimer" role="note">{{disclaimer}} {{#str}}disclaimer_teacher, mod_aidraft{{/str}}</div>
+    {{/disclaimer}}
+    {{> mod_aidraft/steps }}
+    <h3>{{#str}}upload_heading, mod_aidraft{{/str}}</h3>
+    {{#isreupload}}
+        <div class="alert alert-info" role="status">{{#str}}upload_again, mod_aidraft{{/str}}</div>
+    {{/isreupload}}
+    <ol class="mod-aidraft-howto">
+        <li>
+            {{#str}}upload_step1, mod_aidraft{{/str}}
+            {{#hastemplate}}
+                <a class="btn btn-secondary btn-sm" href="{{templateurl}}" aria-label="{{#str}}upload_download, mod_aidraft, {{templatename}}{{/str}}">
+                    <i class="icon fa fa-download" aria-hidden="true"></i>{{templatename}}
+                </a>
+            {{/hastemplate}}
+        </li>
+        <li>{{#str}}upload_step2, mod_aidraft{{/str}}</li>
+        <li>{{#str}}upload_step3, mod_aidraft, {{doctype}}{{/str}}</li>
+    </ol>
+    {{#error}}
+        <div class="alert alert-danger" role="alert">{{error}}</div>
+    {{/error}}
+</div>

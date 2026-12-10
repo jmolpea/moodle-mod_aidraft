@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/steps
+
+    The steps of the activity, with the current one marked.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "steps": [
+            {"number": 1, "label": "Upload the template", "current": false, "done": true},
+            {"number": 2, "label": "Confirm the sections", "current": true, "done": false},
+            {"number": 3, "label": "Review the draft", "current": false, "done": false}
+        ]
+    }
+}}
+<ol class="mod-aidraft-steps" aria-label="{{#str}}steps_label, mod_aidraft{{/str}}">
+    {{#steps}}
+        <li class="mod-aidraft-step{{#current}} is-current{{/current}}{{#done}} is-done{{/done}}"{{#current}} aria-current="step"{{/current}}>
+            <span class="mod-aidraft-step-number" aria-hidden="true">{{#done}}&#10003;{{/done}}{{^done}}{{number}}{{/done}}</span>
+            <span class="mod-aidraft-step-label">{{label}}</span>
+            {{#done}}<span class="sr-only visually-hidden">{{#str}}step_done, mod_aidraft{{/str}}</span>{{/done}}
+        </li>
+    {{/steps}}
+</ol>

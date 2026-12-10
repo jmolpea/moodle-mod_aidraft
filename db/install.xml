@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/aidraft/db" VERSION="20261209" COMMENT="XMLDB file for mod_aidraft. Copyright 2026 Inter-American Development Bank (IDB). License GNU GPL v3 or later."
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="aidraft" COMMENT="One row per AI Draft Builder activity">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="intro" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="introformat" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="doctype" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Kind of document that is drafted, such as policy letter"/>
+        <FIELD NAME="voice" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Who signs the document and in which register"/>
+        <FIELD NAME="extrarules" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Rules of this activity, added to the fixed rules of the drafter"/>
+        <FIELD NAME="decisionquestions" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="2" SEQUENCE="false" COMMENT="Decisions the participant explains before the draft, 0 to 3"/>
+        <FIELD NAME="pendingmarker" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Text written where information is missing; empty uses the default"/>
+        <FIELD NAME="assumptionmarker" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Text that marks an assumption; empty uses the default"/>
+        <FIELD NAME="maxrevisions" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="10" SEQUENCE="false" COMMENT="Change requests per attempt, 0 for no limit"/>
+        <FIELD NAME="langmode" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="participant" SEQUENCE="false" COMMENT="fixed or participant"/>
+        <FIELD NAME="fixedlang" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="en" SEQUENCE="false"/>
+        <FIELD NAME="disclaimer" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Notice shown before the participant uploads the template"/>
+        <FIELD NAME="maxattempts" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="1 for a single attempt, 0 for unlimited"/>
+        <FIELD NAME="closingmessage" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Text shown when a draft is accepted"/>
+        <FIELD NAME="nextcmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Course module linked as the next step, 0 for none"/>
+        <FIELD NAME="aimodel" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="Model of the AI provider for this activity; empty for the default model of the site"/>
+        <FIELD NAME="completionaccepted" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="indexstatus" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="pending" SEQUENCE="false" COMMENT="State of the example documents: pending, ready or error"/>
+        <FIELD NAME="indexerror" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="indexhash" TYPE="char" LENGTH="40" NOTNULL="false" SEQUENCE="false" COMMENT="Hash of the indexed examples, to detect changes"/>
+        <FIELD NAME="timeindexed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="course" TYPE="foreign" FIELDS="course" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="aidraft_template_sections" COMMENT="Sections of the template the participant fills in">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="aidraftid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Title as it appears in the Word template"/>
+        <FIELD NAME="required" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="aidraftid" TYPE="foreign" FIELDS="aidraftid" REFTABLE="aidraft" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="aidraft-sort" UNIQUE="false" FIELDS="aidraftid, sortorder"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="aidraft_output_sections" COMMENT="Sections of the document the AI drafts">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="aidraftid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="guidance" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What the section must contain"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="aidraftid" TYPE="foreign" FIELDS="aidraftid" REFTABLE="aidraft" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="aidraft-sort" UNIQUE="false" FIELDS="aidraftid, sortorder"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="aidraft_output_sources" COMMENT="Template sections each output section draws from. An output section without rows draws from the whole template">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="outputsectionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="templatesectionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="outputsectionid" TYPE="foreign" FIELDS="outputsectionid" REFTABLE="aidraft_output_sections" REFFIELDS="id"/>
+        <KEY NAME="templatesectionid" TYPE="foreign" FIELDS="templatesectionid" REFTABLE="aidraft_template_sections" REFFIELDS="id"/>
+        <KEY NAME="output-template" TYPE="unique" FIELDS="outputsectionid, templatesectionid"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="aidraft_attempts" COMMENT="Attempts of the participants">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="aidraftid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="attempt" TYPE="int" LENGTH="6" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Attempt number of the user in the activity"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="inprogress" SEQUENCE="false" COMMENT="inprogress or accepted"/>
+        <FIELD NAME="phase" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="confirm" SEQUENCE="false" COMMENT="upload, confirm, pendingquestions, decisions, pendingdraft, review or accepted"/>
+        <FIELD NAME="wholetext" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when no section title was recognised and the whole text is used"/>
+        <FIELD NAME="flagged" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when a text of the participant looked like instructions to the AI"/>
+        <FIELD NAME="lang" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="en" SEQUENCE="false" COMMENT="Language of the document"/>
+        <FIELD NAME="acceptedversionid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="tokensin" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="tokensout" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timestarted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeaccepted" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="aidraftid" TYPE="foreign" FIELDS="aidraftid" REFTABLE="aidraft" REFFIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="acceptedversionid" TYPE="foreign" FIELDS="acceptedversionid" REFTABLE="aidraft_versions" REFFIELDS="id"/>
+        <KEY NAME="aidraft-user-attempt" TYPE="unique" FIELDS="aidraftid, userid, attempt"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="aidraft-status" UNIQUE="false" FIELDS="aidraftid, status"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="aidraft_answers" COMMENT="What the participant wrote in each section of the template">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="attemptid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="templatesectionid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Null for the whole text, or when the section was deleted later"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Title of the section when the template was read; null for the whole text"/>
+        <FIELD NAME="content" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="found" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the title was recognised in the uploaded file"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="attemptid" TYPE="foreign" FIELDS="attemptid" REFTABLE="aidraft_attempts" REFFIELDS="id"/>
+        <KEY NAME="templatesectionid" TYPE="foreign" FIELDS="templatesectionid" REFTABLE="aidraft_template_sections" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="aidraft_decisions" COMMENT="Decisions the participant was asked to explain before the draft, and the explanations">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="attemptid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="questionnumber" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="question" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="explanation" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeanswered" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="attemptid" TYPE="foreign" FIELDS="attemptid" REFTABLE="aidraft_attempts" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="attempt-question" UNIQUE="true" FIELDS="attemptid, questionnumber"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="aidraft_versions" COMMENT="Every version of the draft of an attempt">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="attemptid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="version" TYPE="int" LENGTH="6" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Version number inside the attempt"/>
+        <FIELD NAME="origin" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="initial" SEQUENCE="false" COMMENT="initial, change, reupload or restore"/>
+        <FIELD NAME="request" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Change request that produced the version"/>
+        <FIELD NAME="note" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What the drafter said about a request it did not apply in full"/>
+        <FIELD NAME="baseversion" TYPE="int" LENGTH="6" NOTNULL="false" SEQUENCE="false" COMMENT="Number of the version it was changed or restored from"/>
+        <FIELD NAME="content" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON list of sections: title, text and warnings"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="generating" SEQUENCE="false" COMMENT="generating, draft or accepted"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="attemptid" TYPE="foreign" FIELDS="attemptid" REFTABLE="aidraft_attempts" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="attempt-version" UNIQUE="true" FIELDS="attemptid, version"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="aidraft_chunks" COMMENT="Fragments of the example documents of an activity">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="aidraftid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="document" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="File name"/>
+        <FIELD NAME="position" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Order of the fragment in its document"/>
+        <FIELD NAME="content" TYPE="text" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="embedding" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Vector as base64 of packed 32-bit floats; null in lexical mode"/>
+        <FIELD NAME="embeddingmodel" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="aidraftid" TYPE="foreign" FIELDS="aidraftid" REFTABLE="aidraft" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="aidraft-document" UNIQUE="false" FIELDS="aidraftid, document, position"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

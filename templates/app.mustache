@@ -1,0 +1,275 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/app
+
+    The attempt of a participant after the template is uploaded: confirming the
+    recognised sections, explaining decisions, waiting for the draft, reviewing
+    it and the accepted draft. The page renders it first; the script renders it
+    again after every action with the state the web services return.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "attemptid": 7,
+        "cmid": 12,
+        "phase": "review",
+        "error": "",
+        "haserror": false,
+        "steps": [
+            {"number": 1, "label": "Upload the template", "current": false, "done": true},
+            {"number": 2, "label": "Review the draft", "current": true, "done": false}
+        ],
+        "isupload": false,
+        "isconfirm": false,
+        "isworking": false,
+        "isdecisions": false,
+        "isreview": true,
+        "isaccepted": false,
+        "watermark": "DRAFT",
+        "workingtext": "",
+        "hasprogress": false,
+        "progressdone": 0,
+        "progresstotal": 0,
+        "progresspercent": 0,
+        "recognised": [],
+        "wholetext": false,
+        "problems": "",
+        "hasproblems": false,
+        "questions": [],
+        "hasversion": true,
+        "version": {
+            "id": 31,
+            "number": 2,
+            "sections": [
+                {"number": 1, "title": "Context", "text": "The Government of Aurelia...", "haswarnings": true, "warnings": "2031"}
+            ],
+            "request": "Shorten the first section.",
+            "hasrequest": true,
+            "note": "",
+            "hasnote": false,
+            "nochanges": false
+        },
+        "history": [
+            {
+                "number": 2, "label": "Version 2", "date": "9/12/26, 10:00", "origin": "Change request",
+                "request": "Shorten the first section.", "hasrequest": true, "note": "", "hasnote": false,
+                "iscurrent": true, "isaccepted": false, "canrestore": false, "cancompare": false, "docxurl": "#", "pdfurl": "#"
+            },
+            {
+                "number": 1, "label": "Version 1", "date": "9/12/26, 09:50", "origin": "First draft",
+                "request": "", "hasrequest": false, "note": "", "hasnote": false,
+                "iscurrent": false, "isaccepted": false, "canrestore": true, "cancompare": true, "docxurl": "#", "pdfurl": "#"
+            }
+        ],
+        "hashistory": true,
+        "canrequest": true,
+        "revisions": "Change requests left: 9 of 10",
+        "maxinput": 4000,
+        "docxurl": "#",
+        "pdfurl": "#",
+        "closingmessage": "",
+        "nexturl": "",
+        "nextname": "",
+        "newattempturl": ""
+    }
+}}
+<div class="mod-aidraft-app" data-region="aidraft-app" data-attemptid="{{attemptid}}" data-phase="{{phase}}">
+    {{> mod_aidraft/steps }}
+
+    {{#haserror}}
+        <div class="alert alert-danger" role="alert" data-region="error">
+            <span>{{error}}</span>
+            {{#isworking}}
+                <button type="button" class="btn btn-secondary btn-sm ml-2 ms-2" data-action="retry">{{#str}}retry, mod_aidraft{{/str}}</button>
+            {{/isworking}}
+        </div>
+    {{/haserror}}
+
+    {{#isconfirm}}
+        <h3 tabindex="-1" data-region="step-heading">{{#str}}confirm_heading, mod_aidraft{{/str}}</h3>
+        <p>{{#str}}confirm_intro, mod_aidraft{{/str}}</p>
+        {{#wholetext}}
+            <div class="alert alert-warning" role="status">{{#str}}confirm_wholetext, mod_aidraft{{/str}}</div>
+        {{/wholetext}}
+        {{#hasproblems}}
+            <div class="alert alert-warning" role="status">{{#str}}confirm_problems, mod_aidraft, {{problems}}{{/str}}</div>
+        {{/hasproblems}}
+        <ul class="list-unstyled mod-aidraft-recognised">
+            {{#recognised}}
+                <li class="mod-aidraft-recognised-item{{#problem}} has-problem{{/problem}}">
+                    <h4 class="h5">
+                        {{title}}
+                        {{#required}}<span class="badge bg-secondary badge-secondary">{{#str}}required, mod_aidraft{{/str}}</span>{{/required}}
+                        <span class="badge {{#ok}}bg-success badge-success{{/ok}}{{^ok}}{{#problem}}bg-danger badge-danger{{/problem}}{{^problem}}bg-warning badge-warning text-dark{{/problem}}{{/ok}}">{{status}}</span>
+                    </h4>
+                    {{#hascontent}}<div class="mod-aidraft-text mod-aidraft-quote">{{content}}</div>{{/hascontent}}
+                </li>
+            {{/recognised}}
+        </ul>
+        <div class="mod-aidraft-actions">
+            {{^hasproblems}}
+                <button type="button" class="btn btn-primary" data-action="confirm">{{#str}}confirm_button, mod_aidraft{{/str}}</button>
+            {{/hasproblems}}
+            <button type="button" class="btn btn-secondary" data-action="reupload">{{#str}}confirm_reupload, mod_aidraft{{/str}}</button>
+        </div>
+    {{/isconfirm}}
+
+    {{#isworking}}
+        <div class="mod-aidraft-working" data-region="working">
+            <h3 tabindex="-1" data-region="step-heading">{{#str}}working_heading, mod_aidraft{{/str}}</h3>
+            <p class="mod-aidraft-workingtext">
+                <span class="mod-aidraft-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span data-region="workingtext">{{workingtext}}</span>
+            </p>
+            {{#hasprogress}}
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{progresstotal}}" aria-valuenow="{{progressdone}}" aria-label="{{#str}}working_progress, mod_aidraft{{/str}}">
+                    <div class="progress-bar" style="width: {{progresspercent}}%"></div>
+                </div>
+            {{/hasprogress}}
+            <p class="text-muted small mt-2">{{#str}}working_note, mod_aidraft{{/str}}</p>
+        </div>
+    {{/isworking}}
+
+    {{#isdecisions}}
+        <h3 tabindex="-1" data-region="step-heading">{{#str}}decisions_heading, mod_aidraft{{/str}}</h3>
+        <p>{{#str}}decisions_intro, mod_aidraft{{/str}}</p>
+        <form data-region="explanations" novalidate>
+            {{#questions}}
+                <div class="form-group mb-3">
+                    <label for="mod-aidraft-explanation-{{number}}" class="font-weight-bold fw-bold">{{question}}</label>
+                    <textarea id="mod-aidraft-explanation-{{number}}" class="form-control" rows="4" maxlength="{{maxinput}}" data-number="{{number}}" required aria-describedby="mod-aidraft-explanations-error">{{explanation}}</textarea>
+                </div>
+            {{/questions}}
+            <p id="mod-aidraft-explanations-error" class="text-danger" data-region="explanations-error" role="alert" hidden>{{#str}}error_explanationempty, mod_aidraft{{/str}}</p>
+            <button type="submit" class="btn btn-primary">{{#str}}decisions_submit, mod_aidraft{{/str}}</button>
+        </form>
+    {{/isdecisions}}
+
+    {{#hasversion}}
+        {{#version}}
+            <h3 tabindex="-1" data-region="step-heading">
+                {{#isaccepted}}{{#str}}accepted_heading, mod_aidraft{{/str}}{{/isaccepted}}
+                {{^isaccepted}}{{#str}}review_heading, mod_aidraft, {{number}}{{/str}}{{/isaccepted}}
+            </h3>
+            {{#isaccepted}}
+                <div class="alert alert-success" role="status">{{#str}}accepted_notice, mod_aidraft{{/str}}</div>
+            {{/isaccepted}}
+            {{#hasrequest}}
+                <div class="alert alert-info" role="status" data-region="lastrequest">
+                    <strong>{{#str}}review_request, mod_aidraft{{/str}}</strong> <span class="mod-aidraft-text">{{request}}</span>
+                    {{#nochanges}}<div>{{#str}}review_nochanges, mod_aidraft{{/str}}</div>{{/nochanges}}
+                    {{#hasnote}}<div><strong>{{#str}}review_note, mod_aidraft{{/str}}</strong> {{note}}</div>{{/hasnote}}
+                </div>
+            {{/hasrequest}}
+            <div class="mod-aidraft-paper" data-region="draft">
+                <p class="mod-aidraft-stamp"><span class="badge bg-secondary badge-secondary">{{watermark}}</span> {{#str}}draft_stamp, mod_aidraft{{/str}}</p>
+                {{#sections}}
+                    <section class="mod-aidraft-section" data-section="{{number}}">
+                        <h4 class="h5">{{title}}</h4>
+                        <div class="mod-aidraft-text">{{text}}</div>
+                        {{#haswarnings}}
+                            <p class="mod-aidraft-warning" role="note">
+                                <i class="icon fa fa-triangle-exclamation fa-exclamation-triangle" aria-hidden="true"></i>
+                                {{#str}}draft_warning, mod_aidraft, {{warnings}}{{/str}}
+                            </p>
+                        {{/haswarnings}}
+                    </section>
+                {{/sections}}
+            </div>
+        {{/version}}
+
+        <div class="mod-aidraft-actions" data-region="downloads">
+            <a class="btn btn-secondary" href="{{docxurl}}">{{#str}}download_docx, mod_aidraft{{/str}}</a>
+            <a class="btn btn-secondary" href="{{pdfurl}}">{{#str}}download_pdf, mod_aidraft{{/str}}</a>
+        </div>
+
+        {{#isreview}}
+            <div class="mod-aidraft-decide">
+                <h4 class="h5">{{#str}}review_whatnext, mod_aidraft{{/str}}</h4>
+                {{#canrequest}}
+                    <form data-region="change" novalidate>
+                        <div class="form-group mb-2">
+                            <label for="mod-aidraft-change" class="font-weight-bold fw-bold">{{#str}}change_label, mod_aidraft{{/str}}</label>
+                            <textarea id="mod-aidraft-change" class="form-control" rows="3" maxlength="{{maxinput}}" data-region="change-text" aria-describedby="mod-aidraft-change-help mod-aidraft-change-error"></textarea>
+                            <p id="mod-aidraft-change-help" class="text-muted small mb-0">{{#str}}change_help, mod_aidraft{{/str}} {{revisions}}</p>
+                            <p id="mod-aidraft-change-error" class="text-danger" data-region="change-error" role="alert" hidden>{{#str}}error_requestempty, mod_aidraft{{/str}}</p>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">{{#str}}change_submit, mod_aidraft{{/str}}</button>
+                        <span class="mod-aidraft-changing" data-region="changing" hidden>
+                            <span class="mod-aidraft-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            {{#str}}change_working, mod_aidraft{{/str}}
+                        </span>
+                    </form>
+                {{/canrequest}}
+                {{^canrequest}}
+                    <p class="text-muted">{{#str}}error_norevisionsleft, mod_aidraft{{/str}}</p>
+                {{/canrequest}}
+                <div class="mod-aidraft-actions">
+                    <button type="button" class="btn btn-primary" data-action="accept">{{#str}}accept_button, mod_aidraft{{/str}}</button>
+                    <button type="button" class="btn btn-outline-danger" data-action="reject">{{#str}}reject_button, mod_aidraft{{/str}}</button>
+                </div>
+            </div>
+        {{/isreview}}
+
+        {{#isaccepted}}
+            <div class="mod-aidraft-next">
+                <h4 class="h5">{{#str}}next_heading, mod_aidraft{{/str}}</h4>
+                {{#closingmessage}}<p class="mod-aidraft-text">{{closingmessage}}</p>{{/closingmessage}}
+                {{#nexturl}}
+                    <p>{{#str}}next_step, mod_aidraft{{/str}} <a class="btn btn-primary" href="{{nexturl}}">{{nextname}}</a></p>
+                {{/nexturl}}
+                {{#newattempturl}}
+                    <p><a class="btn btn-secondary" href="{{newattempturl}}">{{#str}}newattempt, mod_aidraft{{/str}}</a></p>
+                {{/newattempturl}}
+            </div>
+        {{/isaccepted}}
+
+        {{#hashistory}}
+            <div class="mod-aidraft-history">
+                <h4 class="h5">{{#str}}history_heading, mod_aidraft{{/str}}</h4>
+                <ul class="list-unstyled">
+                    {{#history}}
+                        <li class="mod-aidraft-history-item" data-version="{{number}}"{{#iscurrent}} data-current="true"{{/iscurrent}}>
+                            <div>
+                                <strong>{{label}}</strong>
+                                <span class="text-muted">{{date}}, {{origin}}</span>
+                                {{#iscurrent}}<span class="badge bg-primary badge-primary">{{#str}}history_current, mod_aidraft{{/str}}</span>{{/iscurrent}}
+                                {{#isaccepted}}<span class="badge bg-success badge-success">{{#str}}history_accepted, mod_aidraft{{/str}}</span>{{/isaccepted}}
+                            </div>
+                            {{#hasrequest}}<div class="mod-aidraft-text small">{{#str}}review_request, mod_aidraft{{/str}} {{request}}</div>{{/hasrequest}}
+                            {{#hasnote}}<div class="small">{{#str}}review_note, mod_aidraft{{/str}} {{note}}</div>{{/hasnote}}
+                            <div class="mod-aidraft-history-actions">
+                                {{#cancompare}}
+                                    <button type="button" class="btn btn-link btn-sm p-0" data-action="compare" data-version="{{number}}" aria-label="{{#str}}history_compare_label, mod_aidraft, {{number}}{{/str}}">{{#str}}history_compare, mod_aidraft{{/str}}</button>
+                                {{/cancompare}}
+                                {{#canrestore}}
+                                    <button type="button" class="btn btn-link btn-sm p-0" data-action="restore" data-version="{{number}}" aria-label="{{#str}}history_restore_label, mod_aidraft, {{number}}{{/str}}">{{#str}}history_restore, mod_aidraft{{/str}}</button>
+                                {{/canrestore}}
+                                <a class="btn btn-link btn-sm p-0" href="{{docxurl}}" aria-label="{{#str}}history_docx_label, mod_aidraft, {{number}}{{/str}}">{{#str}}history_docx, mod_aidraft{{/str}}</a>
+                                <a class="btn btn-link btn-sm p-0" href="{{pdfurl}}" aria-label="{{#str}}history_pdf_label, mod_aidraft, {{number}}{{/str}}">{{#str}}history_pdf, mod_aidraft{{/str}}</a>
+                            </div>
+                        </li>
+                    {{/history}}
+                </ul>
+                <div data-region="comparison" tabindex="-1"></div>
+            </div>
+        {{/hashistory}}
+    {{/hasversion}}
+</div>

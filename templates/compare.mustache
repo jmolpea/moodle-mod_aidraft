@@ -1,0 +1,62 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/compare
+
+    Differences between two versions of a draft, section by section.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "fromlabel": "Version 1",
+        "tolabel": "Version 2",
+        "identical": false,
+        "sections": [
+            {
+                "number": 1, "title": "Context", "changed": true,
+                "segments": [
+                    {"text": "The Government ", "added": false, "removed": false},
+                    {"text": "wishes ", "added": false, "removed": true},
+                    {"text": "intends ", "added": true, "removed": false}
+                ]
+            }
+        ]
+    }
+}}
+<div class="mod-aidraft-compare" data-region="compare">
+    <h4 class="h5" tabindex="-1" data-region="compare-heading">{{#str}}compare_heading, mod_aidraft, {"from": {{#quote}}{{fromlabel}}{{/quote}}, "to": {{#quote}}{{tolabel}}{{/quote}}}{{/str}}</h4>
+    {{#identical}}
+        <p>{{#str}}compare_identical, mod_aidraft{{/str}}</p>
+    {{/identical}}
+    {{^identical}}
+        <p class="text-muted small">{{#str}}compare_legend, mod_aidraft{{/str}}</p>
+        {{#sections}}
+            <section class="mod-aidraft-section">
+                <h5 class="h6">
+                    {{title}}
+                    {{^changed}}<span class="text-muted">{{#str}}compare_unchanged, mod_aidraft{{/str}}</span>{{/changed}}
+                </h5>
+                {{#changed}}
+                    <div class="mod-aidraft-text">{{#segments}}{{#added}}<ins>{{text}}</ins>{{/added}}{{#removed}}<del>{{text}}</del>{{/removed}}{{^added}}{{^removed}}{{text}}{{/removed}}{{/added}}{{/segments}}</div>
+                {{/changed}}
+            </section>
+        {{/sections}}
+    {{/identical}}
+    <button type="button" class="btn btn-secondary btn-sm" data-action="close-compare">{{#str}}compare_close, mod_aidraft{{/str}}</button>
+</div>

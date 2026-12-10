@@ -1,0 +1,243 @@
+/**
+ * Styles of mod_aidraft.
+ *
+ * @package    mod_aidraft
+ * @copyright  2026 Inter-American Development Bank (IDB)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.mod-aidraft,
+.mod-aidraft-app {
+    max-width: 52rem;
+}
+
+.mod-aidraft-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    list-style: none;
+}
+
+.mod-aidraft-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #495057;
+}
+
+.mod-aidraft-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-weight: 700;
+    color: #1d2125;
+    background: #e9ecef;
+    border-radius: 50%;
+}
+
+.mod-aidraft-step.is-current {
+    font-weight: 700;
+    color: #1d2125;
+}
+
+.mod-aidraft-step.is-current .mod-aidraft-step-number {
+    color: #fff;
+    background: #0f6cbf;
+}
+
+.mod-aidraft-step.is-done .mod-aidraft-step-number {
+    color: #fff;
+    background: #357a32;
+}
+
+.mod-aidraft-next {
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    background: #f8f9fa;
+    border-left: 0.25rem solid #0f6cbf;
+}
+
+.mod-aidraft-next p:last-child {
+    margin-bottom: 0;
+}
+
+.mod-aidraft-howto li {
+    margin-bottom: 0.5rem;
+}
+
+.mod-aidraft-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.mod-aidraft-quote {
+    max-height: 16rem;
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}
+
+.mod-aidraft-recognised-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.mod-aidraft-recognised-item.has-problem {
+    padding-left: 0.75rem;
+    border-left: 0.25rem solid #ca3120;
+}
+
+.mod-aidraft-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.mod-aidraft-workingtext,
+.mod-aidraft-changing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #495057;
+}
+
+.mod-aidraft-dots span {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.15rem;
+    background: #6a737b;
+    border-radius: 50%;
+    animation: mod-aidraft-blink 1.2s infinite ease-in-out both;
+}
+
+.mod-aidraft-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.mod-aidraft-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes mod-aidraft-blink {
+    0%,
+    80%,
+    100% {
+        opacity: 0.25;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mod-aidraft-dots span {
+        animation: none;
+    }
+}
+
+/* The draft is shown as a sheet of paper with the watermark behind the text. */
+.mod-aidraft-paper {
+    padding: 2rem 2.5rem;
+    margin: 1rem 0;
+    color: #1d2125;
+    background-color: #fff;
+    background-image: url([[pix:mod_aidraft|watermark]]);
+    background-repeat: repeat;
+    background-position: center top;
+    border: 1px solid #ced4da;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.mod-aidraft-stamp {
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: #495057;
+    border-bottom: 1px dashed #ced4da;
+}
+
+.mod-aidraft-section {
+    margin-bottom: 1.5rem;
+}
+
+.mod-aidraft-warning {
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #5c3b00;
+    background: #fff3cd;
+    border-left: 0.25rem solid #a15c00;
+}
+
+.mod-aidraft-decide,
+.mod-aidraft-next,
+.mod-aidraft-history {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.mod-aidraft-history-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.mod-aidraft-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+.mod-aidraft-compare {
+    padding: 1rem;
+    margin-top: 1rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}
+
+.mod-aidraft-compare ins {
+    color: #0b4f1a;
+    text-decoration: underline;
+    background: #d7f0dc;
+}
+
+.mod-aidraft-compare del {
+    color: #7d1b10;
+    text-decoration: line-through;
+    background: #fbdcd8;
+}
+
+.mod-aidraft-meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+}
+
+.mod-aidraft-meta dd {
+    margin: 0;
+}
+
+.mod-aidraft-version {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.mod-aidraft-version > summary {
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .mod-aidraft-paper {
+        padding: 1rem;
+    }
+}

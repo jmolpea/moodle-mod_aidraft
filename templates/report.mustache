@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/report
+
+    Report of an activity: every participant with the state of their latest attempt.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "hasrows": true,
+        "rows": [
+            {"fullname": "Sam Student", "status": "In review", "versions": 2, "date": "9/12/26, 10:00", "flagged": false, "attempturl": "#"}
+        ]
+    }
+}}
+<div class="mod-aidraft-report">
+    {{#hasrows}}
+        <table class="generaltable table">
+            <caption class="sr-only visually-hidden">{{#str}}report, mod_aidraft{{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}report_participant, mod_aidraft{{/str}}</th>
+                    <th scope="col">{{#str}}report_status, mod_aidraft{{/str}}</th>
+                    <th scope="col">{{#str}}report_versions, mod_aidraft{{/str}}</th>
+                    <th scope="col">{{#str}}report_date, mod_aidraft{{/str}}</th>
+                    <th scope="col"><span class="sr-only visually-hidden">{{#str}}report_actions, mod_aidraft{{/str}}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                    <tr>
+                        <th scope="row">{{fullname}}</th>
+                        <td>
+                            {{status}}
+                            {{#flagged}}<span class="badge bg-warning badge-warning text-dark">{{#str}}report_flagged, mod_aidraft{{/str}}</span>{{/flagged}}
+                        </td>
+                        <td>{{versions}}</td>
+                        <td>{{date}}</td>
+                        <td>
+                            {{#attempturl}}
+                                <a href="{{attempturl}}" aria-label="{{#str}}report_view_label, mod_aidraft, {{fullname}}{{/str}}">{{#str}}report_view, mod_aidraft{{/str}}</a>
+                            {{/attempturl}}
+                        </td>
+                    </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+    {{/hasrows}}
+    {{^hasrows}}
+        <p>{{#str}}report_empty, mod_aidraft{{/str}}</p>
+    {{/hasrows}}
+</div>

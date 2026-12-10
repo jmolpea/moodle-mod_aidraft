@@ -1,0 +1,127 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_aidraft/attempt
+
+    An attempt of a participant as a teacher reads it: the uploaded template, the explanations and every version of the draft.
+
+    @copyright  2026 Inter-American Development Bank (IDB)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "fullname": "Sam Student",
+        "reporturl": "#",
+        "status": "Accepted",
+        "attemptnumber": 1,
+        "started": "9 December 2026, 10:00",
+        "accepted": "9 December 2026, 10:30",
+        "flagged": false,
+        "wholetext": false,
+        "files": [{"name": "annex-1.docx", "url": "#"}],
+        "recognised": [
+            {"title": "Context", "required": true, "content": "The country...", "hascontent": true, "ok": true, "problem": false, "status": "Recognised"}
+        ],
+        "hasdecisions": true,
+        "decisions": [{"number": 1, "question": "Why did you include the first reform?", "explanation": "Because it unlocks the others."}],
+        "hasversions": true,
+        "watermark": "DRAFT",
+        "versions": [
+            {
+                "number": 1, "label": "Version 1", "date": "9/12/26, 10:10", "origin": "First draft", "request": "", "hasrequest": false,
+                "note": "", "hasnote": false, "isaccepted": true, "docxurl": "#", "pdfurl": "#", "open": true,
+                "sections": [{"number": 1, "title": "Context", "text": "The Government of Aurelia...", "haswarnings": false, "warnings": ""}]
+            }
+        ]
+    }
+}}
+<div class="mod-aidraft mod-aidraft-attempt">
+    <p><a href="{{reporturl}}">{{#str}}report_back, mod_aidraft{{/str}}</a></p>
+    <h3>{{fullname}}</h3>
+    <dl class="mod-aidraft-meta">
+        <dt>{{#str}}report_status, mod_aidraft{{/str}}</dt><dd>{{status}}</dd>
+        <dt>{{#str}}attempt_number, mod_aidraft{{/str}}</dt><dd>{{attemptnumber}}</dd>
+        <dt>{{#str}}attempt_started, mod_aidraft{{/str}}</dt><dd>{{started}}</dd>
+        {{#accepted}}<dt>{{#str}}attempt_accepted, mod_aidraft{{/str}}</dt><dd>{{accepted}}</dd>{{/accepted}}
+    </dl>
+    {{#flagged}}
+        <div class="alert alert-warning" role="note">{{#str}}attempt_flagged, mod_aidraft{{/str}}</div>
+    {{/flagged}}
+
+    <h4>{{#str}}attempt_template, mod_aidraft{{/str}}</h4>
+    {{#files}}
+        <p><a href="{{url}}"><i class="icon fa fa-download" aria-hidden="true"></i>{{name}}</a></p>
+    {{/files}}
+    {{#wholetext}}
+        <p class="text-muted">{{#str}}attempt_wholetext, mod_aidraft{{/str}}</p>
+    {{/wholetext}}
+    <ul class="list-unstyled mod-aidraft-recognised">
+        {{#recognised}}
+            <li class="mod-aidraft-recognised-item{{#problem}} has-problem{{/problem}}">
+                <h5 class="h6">
+                    {{title}}
+                    <span class="badge {{#ok}}bg-success badge-success{{/ok}}{{^ok}}bg-warning badge-warning text-dark{{/ok}}">{{status}}</span>
+                </h5>
+                {{#hascontent}}<div class="mod-aidraft-text mod-aidraft-quote">{{content}}</div>{{/hascontent}}
+            </li>
+        {{/recognised}}
+    </ul>
+
+    {{#hasdecisions}}
+        <h4>{{#str}}attempt_decisions, mod_aidraft{{/str}}</h4>
+        <ol>
+            {{#decisions}}
+                <li>
+                    <p class="font-weight-bold fw-bold mb-1">{{question}}</p>
+                    <div class="mod-aidraft-text mod-aidraft-quote">{{explanation}}</div>
+                </li>
+            {{/decisions}}
+        </ol>
+    {{/hasdecisions}}
+
+    <h4>{{#str}}attempt_versions, mod_aidraft{{/str}}</h4>
+    {{^hasversions}}
+        <p>{{#str}}attempt_noversions, mod_aidraft{{/str}}</p>
+    {{/hasversions}}
+    {{#versions}}
+        <details class="mod-aidraft-version"{{#open}} open{{/open}}>
+            <summary>
+                <strong>{{label}}</strong>
+                <span class="text-muted">{{date}}, {{origin}}</span>
+                {{#isaccepted}}<span class="badge bg-success badge-success">{{#str}}history_accepted, mod_aidraft{{/str}}</span>{{/isaccepted}}
+            </summary>
+            {{#hasrequest}}<p class="mod-aidraft-text"><strong>{{#str}}attempt_request, mod_aidraft{{/str}}</strong> {{request}}</p>{{/hasrequest}}
+            {{#hasnote}}<p><strong>{{#str}}review_note, mod_aidraft{{/str}}</strong> {{note}}</p>{{/hasnote}}
+            <p>
+                <a class="btn btn-secondary btn-sm" href="{{docxurl}}" aria-label="{{#str}}history_docx_label, mod_aidraft, {{number}}{{/str}}">{{#str}}download_docx, mod_aidraft{{/str}}</a>
+                <a class="btn btn-secondary btn-sm" href="{{pdfurl}}" aria-label="{{#str}}history_pdf_label, mod_aidraft, {{number}}{{/str}}">{{#str}}download_pdf, mod_aidraft{{/str}}</a>
+            </p>
+            <div class="mod-aidraft-paper">
+                <p class="mod-aidraft-stamp"><span class="badge bg-secondary badge-secondary">{{watermark}}</span></p>
+                {{#sections}}
+                    <section class="mod-aidraft-section">
+                        <h5 class="h6">{{title}}</h5>
+                        <div class="mod-aidraft-text">{{text}}</div>
+                        {{#haswarnings}}
+                            <p class="mod-aidraft-warning" role="note">{{#str}}draft_warning, mod_aidraft, {{warnings}}{{/str}}</p>
+                        {{/haswarnings}}
+                    </section>
+                {{/sections}}
+            </div>
+        </details>
+    {{/versions}}
+</div>

@@ -1,0 +1,5 @@
+node_modules/
+.phpunit.result.cache
+*.swp
+.DS_Store
+Thumbs.db
