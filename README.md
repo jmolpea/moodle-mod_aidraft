@@ -136,7 +136,7 @@ JavaScript sources are in `amd/src`; build them with Moodle's `grunt amd`. Conti
 
 ## Plugin directory data
 
-<!-- This block is the only place with holder data. The rows marked TODO-IDB are completed by the holder. -->
+<!-- This block is the only place with holder data. -->
 
 | Field | Value |
 | --- | --- |
@@ -162,8 +162,8 @@ the plugin makes its own choices in the site settings.
 | Identity of the participant | Not sent. The option that also hides it inside the participant's own text is on |
 | Automated decisions and profiling | None: the plugin does not grade, score or rank anyone |
 | Retention | Until the activity is deleted, the course is reset or the data of the user is deleted with Moodle's privacy tools |
-| Region and data residency of the provider | TODO-IDB |
-| Privacy contact or data protection officer | TODO-IDB |
+| Region and data residency of the provider | United States |
+| Privacy contact | Julio Molpeceres, amolpeceres@iadb.org |
 
 ## Licence
 
